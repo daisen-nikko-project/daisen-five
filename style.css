@@ -1,0 +1,173 @@
+:root {
+  --ink: #1a1a1a;
+  --earth: #5c4a31;
+  --rice: #fdfaf2;
+  --moss: #6a8253;
+  --straw: #d1b86b;
+  --white: #ffffff;
+  --water: #e1f1f7;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--rice);
+  color: var(--ink);
+  font-family: 'Noto Serif JP', serif;
+  overflow-x: hidden;
+  line-height: 1.8;
+}
+
+/* ─── NAVIGATION ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.5rem 8vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+nav.scrolled {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 8vw;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+.nav-logo { font-family: 'Zen Old Mincho', serif; font-weight: 900; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--ink); font-size: 0.75rem; font-weight: 700; }
+
+/* ─── HERO MINIMAL ─── */
+.hero-minimal {
+  height: 100vh;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.ink-logo {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  opacity: 0;
+  animation: inkAppear 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.ink-sub {
+  text-align: center;
+  letter-spacing: 0.6em;
+  color: var(--earth);
+  font-size: 0.85rem;
+  margin-top: 1.5rem;
+  opacity: 0;
+  animation: fadeIn 2s 1.8s forwards;
+}
+@keyframes inkAppear {
+  0% { opacity: 0; filter: blur(8px); transform: scale(0.95); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ─── VISION (大山の背景画像) ─── */
+.section-vision {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--water);
+}
+.vision-bg-container {
+  position: absolute;
+  inset: 0;
+}
+.vision-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+.vision-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--white);
+}
+.vision-title {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.vision-title em { font-style: normal; color: var(--straw); text-decoration: underline; text-underline-offset: 10px; }
+.vision-text { font-size: 1.1rem; letter-spacing: 0.1em; }
+
+/* ─── 各セクション共通 ─── */
+section { padding: 16vh 8vw; }
+
+.section-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; align-items: center; }
+.intro-label { font-size: 0.75rem; color: var(--moss); font-weight: 700; letter-spacing: 0.5em; text-transform: uppercase; margin-bottom: 1rem; }
+.intro-heading { font-family: 'Zen Old Mincho', serif; font-size: 2.8rem; color: var(--earth); line-height: 1.4; }
+.divider { width: 50px; height: 1px; background: var(--moss); margin: 2.5rem 0; }
+.intro-visual { position: relative; }
+.intro-img { width: 100%; border-radius: 2px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+.intro-badge {
+  position: absolute; bottom: -25px; left: -25px;
+  width: 110px; height: 110px; background: var(--moss);
+  border-radius: 50%; color: var(--white);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+
+.section-story { background: var(--earth); color: var(--rice); }
+.story-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 8vw; }
+.story-num { font-size: 7rem; font-family: 'Zen Old Mincho', serif; opacity: 0.15; color: var(--straw); }
+.chapter-tag { border: 1px solid var(--straw); padding: 3px 12px; font-size: 0.7rem; color: var(--straw); margin-bottom: 1.5rem; display: inline-block; }
+.chapter-heading { font-family: 'Zen Old Mincho', serif; font-size: 2rem; margin-bottom: 1.5rem; }
+.chapter-quote { padding: 2rem; background: rgba(255,255,255,0.06); border-left: 4px solid var(--straw); margin: 2.5rem 0; }
+
+.section-products { background: var(--white); }
+.products-header { text-align: center; margin-bottom: 6rem; }
+.products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.product-card { position: relative; aspect-ratio: 16/10; overflow: hidden; border-radius: 4px; }
+.product-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+.product-card:hover img { transform: scale(1.08); }
+.product-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%); display: flex; align-items: flex-end; padding: 2.5rem; color: var(--white); }
+.product-name { font-family: 'Zen Old Mincho', serif; font-size: 2rem; }
+
+.section-members { background: var(--rice); }
+.members-header { margin-bottom: 4rem; text-align: center; }
+.members-title { font-family: 'Zen Old Mincho', serif; font-size: 2.5rem; }
+.members-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; }
+.member-item { aspect-ratio: 2/3; position: relative; overflow: hidden; border-radius: 4px; }
+.member-info { position: absolute; bottom: 0; padding: 1.5rem; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%); color: var(--white); }
+
+.section-contact { background: var(--water); display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; align-items: center; }
+.contact-title { font-family: 'Zen Old Mincho', serif; font-size: 2.5rem; }
+.contact-btn { display: inline-block; padding: 1.2rem 2.5rem; background: var(--earth); color: var(--white); text-decoration: none; font-weight: 700; margin-top: 2rem; }
+.info-item { margin-bottom: 2.5rem; }
+.info-label { font-size: 0.7rem; color: var(--moss); font-weight: 800; margin-bottom: 0.5rem; }
+.info-value { font-family: 'Zen Old Mincho', serif; font-size: 1.5rem; color: var(--earth); }
+
+footer { padding: 5rem 8vw; background: var(--ink); color: var(--rice); display: flex; justify-content: space-between; }
+.footer-logo { font-family: 'Zen Old Mincho', serif; font-size: 1.3rem; }
+
+/* ─── ANIMATIONS ─── */
+.fade-in-up { opacity: 0; transform: translateY(40px); transition: 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.fade-in-up.active { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  .section-intro, .section-contact, .story-grid, .products-grid { grid-template-columns: 1fr; }
+  .members-list { grid-template-columns: repeat(2, 1fr); }
+}
